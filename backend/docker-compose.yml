@@ -1,0 +1,255 @@
+name: booking-service
+
+x-larasuperdock-image: &larasuperdock-image "appscenter/larasuperdock:php8.4-dev"
+
+x-laravel-environment: &laravel-environment
+  APP_NAME: ${APP_NAME:-Booking Service}
+  APP_ENV: local
+  APP_KEY: ${APP_KEY:?Run make env first}
+  APP_DEBUG: "false"
+  APP_URL: ${APP_URL:-http://localhost:5173}
+  APP_TIMEZONE: ${APP_TIMEZONE:-Europe/Moscow}
+  APP_LOCALE: ru
+  APP_FALLBACK_LOCALE: ru
+  APP_FAKER_LOCALE: ru_RU
+  DB_CONNECTION: pgsql
+  DB_HOST: postgres
+  DB_PORT: 5432
+  DB_DATABASE: ${POSTGRES_DB:-booking}
+  DB_SSLMODE: disable
+  DB_URL: ""
+  REDIS_CLIENT: phpredis
+  REDIS_HOST: 127.0.0.1
+  REDIS_PORT: 6379
+  REDIS_URL: "null"
+  REDIS_USERNAME: "null"
+  REDIS_PASSWORD: "null"
+  CACHE_STORE: redis
+  QUEUE_CONNECTION: redis
+  REDIS_QUEUE: default
+  REDIS_QUEUE_RETRY_AFTER: 120
+  HORIZON_PREFIX: ${HORIZON_PREFIX:-booking_service_horizon:}
+  SESSION_DRIVER: ${SESSION_DRIVER:-redis}
+  SESSION_LIFETIME: ${SESSION_LIFETIME:-10080}
+  SESSION_ENCRYPT: "true"
+  SESSION_SECURE_COOKIE: "false"
+  SESSION_SAME_SITE: lax
+  SESSION_DOMAIN: ""
+  LOG_CHANNEL: stack
+  LOG_STACK: single,stderr
+  LOG_LEVEL: debug
+  AUTH_OTP_CODE: "${AUTH_OTP_CODE:-0000}"
+  BOOKING_CALENDAR_DAYS_AHEAD: ${BOOKING_CALENDAR_DAYS_AHEAD:-30}
+  BOOKING_WEBHOOK_URL: ${BOOKING_WEBHOOK_URL:-}
+  BOOKING_WEBHOOK_SIMULATE: ${BOOKING_WEBHOOK_SIMULATE:-false}
+  BOOKING_WEBHOOK_TIMEOUT_SECONDS: ${BOOKING_WEBHOOK_TIMEOUT_SECONDS:-5}
+  OUTBOX_MESSAGE_LOCK_TIMEOUT: ${OUTBOX_MESSAGE_LOCK_TIMEOUT:-120}
+  OUTBOX_MAX_ATTEMPTS: ${OUTBOX_MAX_ATTEMPTS:-8}
+  OUTBOX_RETRY_DELAY: ${OUTBOX_RETRY_DELAY:-15}
+  OUTBOX_RETRY_MAX_DELAY: ${OUTBOX_RETRY_MAX_DELAY:-3600}
+  OUTBOX_RETRY_MULTIPLIER: ${OUTBOX_RETRY_MULTIPLIER:-2}
+
+services:
+  app:
+    platform: linux/amd64
+    image: *larasuperdock-image
+    working_dir: /www/
+    entrypoint: ["/usr/bin/dumb-init", "--", "/usr/local/sbin/entrypoint.sh", "/bin/sh", "-ec"]
+    command:
+      - |
+        chown www-data:$$LOCAL_GID /www/storage/logs /www/storage/logs/laravel.log
+        chmod 0770 /www/storage/logs
+        chmod 0660 /www/storage/logs/laravel.log
+        exec /usr/bin/supervisord -c /etc/supervisor/supervisord.conf
+    environment:
+      <<: *laravel-environment
+      DB_USERNAME: ${APP_DB_USER:-booking_app}
+      DB_PASSWORD: ${APP_DB_PASSWORD:?Run make env first}
+      LOCAL_UID: ${LOCAL_UID:-1000}
+      LOCAL_GID: ${LOCAL_GID:-1000}
+    group_add:
+      - "${LOCAL_GID:-1000}"
+    volumes:
+      - ./:/www
+      - type: volume
+        source: app_bootstrap_cache
+        target: /www/bootstrap/cache
+        volume:
+          nocopy: true
+      - type: volume
+        source: app_storage
+        target: /www/storage
+        volume:
+          nocopy: true
+      - type: bind
+        source: ./storage/logs
+        target: /www/storage/logs
+        bind:
+          create_host_path: false
+      - redis:/var/lib/redis
+    ports:
+      - "127.0.0.1:${APP_PORT:-80}:80"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+    stop_grace_period: 90s
+    healthcheck:
+      test: [CMD-SHELL, 'curl -fsS --max-time 18 http://127.0.0.1/up >/dev/null']
+      interval: 15s
+      timeout: 20s
+      retries: 12
+      start_period: 60s
+    networks: [network]
+    deploy:
+      resources:
+        limits: {memory: 2048M}
+        reservations: {memory: 512M}
+
+  postgres:
+    image: postgres:19.0-bookworm
+    volumes:
+      - postgres19_data:/var/lib/postgresql
+      - ../infra/postgres/init/01-create-app-roles.sh:/docker-entrypoint-initdb.d/01-create-app-roles.sh:ro
+      - ../infra/postgres/ensure-db-roles.sh:/usr/local/bin/ensure-db-roles.sh:ro
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-booking}
+      POSTGRES_USER: ${POSTGRES_USER:-booking_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run make env first}
+      POSTGRES_HOST_AUTH_METHOD: scram-sha-256
+      APP_DB_USER: ${APP_DB_USER:-booking_app}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?Run make env first}
+      MIGRATOR_DB_USER: ${MIGRATOR_DB_USER:-booking_migrator}
+      MIGRATOR_DB_PASSWORD: ${MIGRATOR_DB_PASSWORD:?Run make env first}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 10s
+      timeout: 3s
+      retries: 10
+    restart: always
+    networks: [network]
+    deploy:
+      resources:
+        limits: {memory: 768M}
+        reservations: {memory: 256M}
+
+  runtime-init:
+    image: *larasuperdock-image
+    platform: linux/amd64
+    profiles: [tools]
+    user: "0:0"
+    environment:
+      LOGS_GID: "${LOCAL_GID:-1000}"
+    network_mode: none
+    entrypoint: ["sh", "-ec"]
+    command:
+      - |
+        mkdir -p /runtime/framework/cache/data /runtime/framework/sessions /runtime/framework/testing /runtime/framework/views /runtime/logs /runtime/app/private /runtime/app/public /runtime-logs
+        chown -R www-data:www-data /runtime
+        chmod -R u+rwX,go-rwx /runtime
+        touch /runtime-logs/laravel.log
+        chown www-data:$$LOGS_GID /runtime-logs /runtime-logs/laravel.log
+        chmod 0770 /runtime-logs
+        chmod 0660 /runtime-logs/laravel.log
+        mkdir -p /runtime-cache
+        rm -rf /runtime-cache/*
+        chown www-data:www-data /runtime-cache
+        chmod 0750 /runtime-cache
+    volumes:
+      - type: volume
+        source: app_bootstrap_cache
+        target: /runtime-cache
+        volume:
+          nocopy: true
+      - type: volume
+        source: app_storage
+        target: /runtime
+        volume:
+          nocopy: true
+      - type: bind
+        source: ./storage/logs
+        target: /runtime-logs
+        bind:
+          create_host_path: false
+    restart: "no"
+
+  dependencies:
+    image: *larasuperdock-image
+    platform: linux/amd64
+    working_dir: /www/
+    profiles: [tools]
+    environment:
+      <<: *laravel-environment
+      DB_USERNAME: ${APP_DB_USER:-booking_app}
+      DB_PASSWORD: ${APP_DB_PASSWORD:?Run make env first}
+      CACHE_STORE: array
+      QUEUE_CONNECTION: sync
+      SESSION_DRIVER: array
+      HOME: /tmp
+      COMPOSER_HOME: /tmp/composer
+    volumes:
+      - ./:/www
+      - ./.local-runtime/cli/storage:/www/storage
+      - ./.local-runtime/cli/cache:/www/bootstrap/cache
+    entrypoint: []
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    command: ["bash", "scripts/install-local-dependencies.sh"]
+    restart: "no"
+    networks: [network]
+
+  tests:
+    image: *larasuperdock-image
+    platform: linux/amd64
+    working_dir: /www/
+    profiles: [tools]
+    environment:
+      APP_ENV: testing
+      HOME: /tmp
+    network_mode: none
+    volumes:
+      - ./:/www
+      - ./.local-runtime/tests/storage:/www/storage
+      - ./.local-runtime/tests/cache:/www/bootstrap/cache
+    entrypoint: ["sh", "scripts/start-test-redis.sh"]
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    command: ["php", "vendor/bin/phpunit"]
+    restart: "no"
+
+  migrator:
+    image: *larasuperdock-image
+    platform: linux/amd64
+    working_dir: /www/
+    profiles: [tools]
+    environment:
+      <<: *laravel-environment
+      DB_USERNAME: ${MIGRATOR_DB_USER:-booking_migrator}
+      DB_PASSWORD: ${MIGRATOR_DB_PASSWORD:?Run make env first}
+      CACHE_STORE: array
+      QUEUE_CONNECTION: sync
+      SESSION_DRIVER: array
+      HOME: /tmp
+      COMPOSER_HOME: /tmp/composer
+    volumes:
+      - ./:/www
+      - ./.local-runtime/cli/storage:/www/storage
+      - ./.local-runtime/cli/cache:/www/bootstrap/cache
+    entrypoint: []
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: ["php", "artisan", "migrate", "--force", "--no-interaction"]
+    restart: "no"
+    networks: [network]
+
+networks:
+  network:
+    driver: bridge
+
+volumes:
+  app_storage:
+  app_bootstrap_cache:
+  redis:
+  postgres19_data:

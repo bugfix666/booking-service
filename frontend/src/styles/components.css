@@ -1,0 +1,108 @@
+/* Component styles are expressed only with Tailwind @apply utilities. */
+@layer components {
+  .button {
+    @apply inline-flex min-h-10 items-center justify-center gap-2 whitespace-nowrap rounded-md border border-transparent px-4 py-2 text-base font-semibold leading-none transition-colors;
+  }
+
+  .button:hover:not(:disabled) {
+    @apply brightness-95;
+  }
+
+  .button-primary {
+    @apply bg-brand text-white hover:bg-brand-strong;
+  }
+
+  .button-quiet {
+    @apply bg-transparent text-ink hover:bg-slate-100;
+  }
+
+  .button-outline {
+    @apply border-line bg-white text-ink hover:border-slate-300 hover:bg-slate-50;
+  }
+
+  .button-light {
+    @apply border-line bg-white text-ink hover:bg-slate-50;
+  }
+
+  .button-large {
+    @apply min-h-11 px-5 text-base;
+  }
+
+  .button-full {
+    @apply w-full;
+  }
+
+  .button-text-danger {
+    @apply min-h-8 bg-transparent px-2 text-sm font-medium text-danger hover:bg-danger-soft;
+  }
+
+  .button:disabled,
+  .terminal-button:disabled,
+  .terminal-save-button:disabled,
+  .calendar-mobile-dock button:disabled {
+    @apply cursor-not-allowed border-line bg-slate-100 text-slate-600 opacity-100 shadow-none;
+  }
+
+  .button-danger-small,
+  .button-quiet-small {
+    @apply min-h-8 rounded-md px-3 text-xs font-semibold;
+  }
+
+  .button-danger-small {
+    @apply bg-danger text-white hover:bg-red-800;
+  }
+
+  .button-quiet-small {
+    @apply bg-slate-100 text-ink hover:bg-slate-200;
+  }
+
+  .eyebrow {
+    @apply mb-2 text-xs font-semibold uppercase tracking-[0.12em] text-brand;
+  }
+
+  .eyebrow-light {
+    @apply text-muted;
+  }
+
+  .eyebrow-dot {
+    @apply mr-2 inline-block size-1.5 rounded-full bg-brand align-middle;
+  }
+
+  .muted,
+  .page-lead,
+  .muted-note {
+    @apply text-muted;
+  }
+
+  .page-lead {
+    @apply mb-0 max-w-2xl text-sm;
+  }
+
+  .muted-note {
+    @apply text-sm;
+  }
+
+  .text-link {
+    @apply text-sm font-semibold text-brand underline-offset-4 hover:underline;
+  }
+
+  .empty-page {
+    @apply mx-auto flex min-h-[50vh] max-w-lg flex-col items-start justify-center gap-3;
+  }
+
+  .empty-icon {
+    @apply mb-2 grid size-12 place-items-center rounded-lg bg-brand-soft text-brand;
+  }
+
+  .loading-state {
+    @apply grid min-h-[50vh] place-content-center justify-items-center gap-3 text-center text-muted;
+  }
+
+  .loading-state p {
+    @apply mb-0 text-sm;
+  }
+
+  .bookings-empty {
+    @apply min-h-64;
+  }
+}

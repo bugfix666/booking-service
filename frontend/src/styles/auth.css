@@ -1,0 +1,210 @@
+/* Authentication surfaces: fixed to the viewport and compact by design. */
+@layer components {
+  .auth-root {
+    @apply h-[100svh] min-h-0 overflow-hidden;
+  }
+
+  .auth-root .page-frame.auth-route-frame {
+    @apply h-full min-h-0 max-w-none flex-none overflow-hidden p-0;
+  }
+
+  .auth-layout,
+  .client-login-layout {
+    @apply grid h-full min-h-0 grid-cols-1 overflow-hidden bg-white;
+  }
+
+  .auth-aside {
+    @apply relative hidden h-full min-h-0 flex-col justify-between overflow-hidden border-r border-[#173b51] bg-[#112d43] px-8 py-7;
+  }
+
+  .auth-aside::before,
+  .auth-aside::after {
+    @apply pointer-events-none absolute rounded-full border border-white/10 content-[''];
+  }
+
+  .auth-aside::before {
+    @apply bottom-0 -right-36 size-[36rem] bg-white/5;
+  }
+
+  .auth-aside::after {
+    @apply bottom-0 -right-16 size-[25rem];
+  }
+
+  @media (min-width: 1280px) {
+    .auth-layout,
+    .client-login-layout {
+      @apply grid-cols-2;
+    }
+
+    .auth-aside {
+      @apply flex;
+    }
+
+    .auth-card .auth-brand {
+      @apply hidden;
+    }
+  }
+
+  .auth-aside-topline,
+  .auth-aside-footer {
+    @apply relative z-10 flex items-center justify-between gap-5;
+  }
+
+  .auth-aside-brand {
+    @apply text-white;
+  }
+
+  .auth-aside-mark {
+    @apply size-10 rounded-xl bg-[#b9e3d1] text-[#173b51];
+  }
+
+  .auth-aside-mark svg {
+    @apply text-[#173b51];
+  }
+
+  .auth-aside-wordmark small {
+    @apply text-[#c5d9e2];
+  }
+
+  .auth-aside-wordmark strong {
+    @apply text-2xl;
+  }
+
+  .auth-aside-status {
+    @apply text-[10px] font-semibold tracking-[0.12em] text-[#c5d9e2];
+  }
+
+  .auth-aside-content {
+    @apply relative z-10 my-auto mx-auto w-full max-w-xl py-5;
+  }
+
+  .auth-card-eyebrow {
+    @apply mb-0 text-[11px] font-bold tracking-[0.14em] text-brand;
+  }
+
+  .auth-aside-eyebrow {
+    @apply mb-0 text-[11px] font-bold tracking-[0.14em] text-[#b9e3d1];
+  }
+
+  .auth-aside-content h1 {
+    @apply mb-4 mt-4 text-4xl font-semibold leading-[1.13] tracking-tight text-white;
+  }
+
+  .auth-aside-content h1 span {
+    @apply text-[#a6d9e8];
+  }
+
+  .auth-aside-description {
+    @apply mb-0 max-w-lg text-sm leading-6 text-[#d3e2e9];
+  }
+
+  /* These are informational rows, not actions or button-like cards. */
+  .auth-aside-features {
+    @apply mt-6 grid gap-0 border-t border-white/15;
+  }
+
+  .auth-aside-feature {
+    @apply flex items-start gap-3 border-b border-brand/15 py-3;
+    @apply border-white/15;
+  }
+
+  .auth-aside-feature-icon {
+    @apply mt-0.5 grid size-8 shrink-0 place-items-center text-[#b9e3d1];
+  }
+
+  .auth-aside-feature-copy {
+    @apply flex min-w-0 flex-col gap-0.5;
+  }
+
+  .auth-aside-feature-copy strong {
+    @apply text-sm font-semibold text-white;
+  }
+
+  .auth-aside-feature-copy small {
+    @apply text-xs leading-5 text-[#c5d9e2];
+  }
+
+  .auth-aside-note {
+    @apply mt-5 mb-0 inline-flex items-center gap-2 text-xs font-medium text-[#b9e3d1];
+  }
+
+  .auth-aside-footer {
+    @apply text-[10px] font-semibold tracking-[0.1em] text-[#c5d9e2];
+  }
+
+  .auth-panel {
+    @apply flex h-full min-h-0 items-center justify-center overflow-hidden bg-[#f3f7f6] px-6 py-4;
+  }
+
+  .auth-card,
+  .client-login-card {
+    @apply flex max-h-full w-full max-w-[31rem] flex-col rounded-3xl border border-line bg-white px-8 py-7 shadow-xl shadow-slate-200/50;
+  }
+
+  /* Identical card geometry in registration and login mode prevents jumping. */
+  .auth-admin-card {
+    @apply h-[min(42rem,calc(100%_-_1rem))] min-h-[39rem] max-w-[34rem];
+  }
+
+  .auth-brand {
+    @apply mb-4;
+  }
+
+  .auth-card-heading {
+    @apply mb-4 min-h-[7rem];
+  }
+
+  .auth-card-heading h2 {
+    @apply mb-2 mt-2 text-3xl font-semibold leading-tight tracking-tight text-ink;
+  }
+
+  .auth-card-heading > p:last-child {
+    @apply mb-0 text-sm leading-6 text-muted;
+  }
+
+  .auth-tabs {
+    @apply mb-4 grid grid-cols-2 rounded-xl border border-line bg-[#f1f6f5] p-1;
+  }
+
+  .auth-tabs button {
+    @apply min-h-9 rounded-lg px-3 py-2 text-sm font-semibold text-muted transition-colors hover:bg-white hover:text-ink;
+  }
+
+  .auth-tabs button.active,
+  .auth-tabs button[aria-pressed="true"] {
+    @apply border border-line bg-white text-brand-strong shadow-sm;
+  }
+
+  .auth-admin-card .form-stack {
+    @apply gap-3;
+  }
+
+  .auth-submit {
+    @apply mt-1 min-h-11 rounded-xl bg-[#173b51] text-sm hover:bg-[#28546a];
+  }
+
+  .auth-card .field input,
+  .auth-card .input-with-icon input {
+    @apply border-[#dce8e5] bg-[#f8fbfa];
+  }
+
+  .auth-card input:focus {
+    @apply border-brand;
+  }
+
+  .auth-help-note {
+    @apply mt-4 mb-0 flex items-center gap-2 text-xs leading-5 text-muted;
+  }
+
+  .auth-help-note svg {
+    @apply shrink-0 text-brand;
+  }
+
+  .auth-back {
+    @apply mt-auto border-t border-line pt-4 text-sm text-muted;
+  }
+
+  .auth-back a {
+    @apply inline-flex items-center gap-2 font-medium text-brand hover:text-brand-strong;
+  }
+}

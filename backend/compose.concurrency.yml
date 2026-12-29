@@ -1,0 +1,59 @@
+services:
+  postgres:
+    image: postgres:19.0-bookworm
+    environment:
+      POSTGRES_DB: booking_concurrency_test
+      POSTGRES_USER: booking_test
+      POSTGRES_PASSWORD: disposable-test-only
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U booking_test -d booking_concurrency_test']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    volumes:
+      - test_data:/var/lib/postgresql
+    networks: [test_network]
+
+  tests:
+    image: appscenter/larasuperdock:php8.4-dev
+    platform: linux/amd64
+    working_dir: /www
+    entrypoint: ["sh", "scripts/start-test-redis.sh"]
+    user: "0:0"
+    environment:
+      APP_ENV: testing
+      APP_KEY: 'base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA='
+      DB_CONNECTION: pgsql
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_DATABASE: booking_concurrency_test
+      DB_USERNAME: booking_test
+      DB_PASSWORD: disposable-test-only
+      DB_URL: ''
+      CACHE_STORE: array
+      QUEUE_CONNECTION: sync
+      SESSION_DRIVER: redis
+      LOG_CHANNEL: 'null'
+      BOOKING_CONCURRENCY_DISPOSABLE: '1'
+    volumes:
+      - ./:/www:ro
+    tmpfs:
+      - /www/storage
+      - /www/bootstrap/cache
+    command:
+      - sh
+      - -ec
+      - |
+        mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs
+        php artisan migrate --force --no-interaction
+        php vendor/bin/phpunit --configuration phpunit.pgsql.xml
+        php tests/Integration/parallel-bookings.php
+        php tests/Integration/webhook-delivery.php
+    networks: [test_network]
+
+networks:
+  test_network:
+    internal: true
+
+volumes:
+  test_data:

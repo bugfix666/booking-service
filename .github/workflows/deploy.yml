@@ -1,0 +1,150 @@
+name: Deploy booking service
+
+on:
+  push:
+    branches: [deploy]
+  workflow_dispatch:
+
+concurrency:
+  group: booking-service-deploy
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    permissions:
+      contents: read
+      packages: write
+    if: github.ref == 'refs/heads/deploy'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      DEPLOY_BASE_DIR: /www/booking.hidev.app
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check deployment directory
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: ${{ secrets.SSH_PORT || '22' }}
+          fingerprint: ${{ vars.SSH_HOST_FINGERPRINT }}
+          script: |
+            set -eu
+            mkdir -p "${{ env.DEPLOY_BASE_DIR }}/releases"
+            test -w "${{ env.DEPLOY_BASE_DIR }}/releases"
+            command -v caddy
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.29.3
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+
+      - name: Install locked frontend dependencies
+        working-directory: frontend
+        run: pnpm install --frozen-lockfile
+
+      - name: Install browser for tests
+        working-directory: frontend
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Check and test project
+        run: make lint test
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Set release image
+        id: release
+        env:
+          REPOSITORY: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          echo "id=${RUN_ID}-${RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
+          echo "image=ghcr.io/${REPOSITORY,,}:run-${RUN_ID}-${RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
+
+      - name: Check first deployment and reuse of the server configuration
+        env:
+          IMAGE: ${{ steps.release.outputs.image }}
+          COMPOSE_PROJECT_NAME: booking-deploy-test
+        run: |
+          set -euo pipefail
+          mkdir blue green
+          for slot in blue green; do
+            sed "s|^APP_KEY=.*|APP_KEY=base64:$(openssl rand -base64 32)|" .env.example > "$slot/.env"
+          done
+          make deploy-env ENV=green
+          test "$(stat -c %a .env)" = 600
+          grep -qE '^AUTH_OTP_CODE=[0-9]{4}$' .env
+          before=$(sha256sum .env)
+          make deploy-env ENV=blue
+          test "$before" = "$(sha256sum .env)"
+          ENV=green docker compose --env-file green/.env --env-file .env -f docker-compose.prod.yml --profile '*' config --quiet
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+
+      - name: Build and push backend image
+        uses: docker/build-push-action@v5
+        with:
+          context: backend
+          push: true
+          tags: ${{ steps.release.outputs.image }}
+          labels: org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Prepare release files
+        run: |
+          mkdir release
+          cp -a frontend/dist release/frontend
+          cp infra/Caddyfile.template infra/postgres/ensure-db-roles.sh release/
+          sha256sum Makefile docker-compose.prod.yml .env.example > release/config.sha256
+          cd release
+          find frontend -type f -print0 | xargs -0 sha256sum Caddyfile.template ensure-db-roles.sh > files.sha256
+
+      - name: Upload static front files and release configuration
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: ${{ secrets.SSH_PORT || '22' }}
+          fingerprint: ${{ vars.SSH_HOST_FINGERPRINT }}
+          source: "release/*"
+          target: "${{ env.DEPLOY_BASE_DIR }}/releases/${{ steps.release.outputs.id }}"
+          strip_components: 1
+          command_timeout: 15m
+
+      - name: Deploy backend and switch API and frontend together
+        uses: bugfix666/deploy-laravel-blue-green@v1.0.11
+        with:
+          ssh_host: ${{ secrets.SSH_HOST }}
+          ssh_user: ${{ secrets.SSH_USER }}
+          ssh_key: ${{ secrets.SSH_PRIVATE_KEY }}
+          ssh_port: ${{ secrets.SSH_PORT || '22' }}
+          registry_username: ${{ github.repository_owner }}
+          registry_password: ${{ secrets.GHCR_TOKEN }}
+          image_name: ${{ steps.release.outputs.image }}
+          repo_ssh_url: git@github.com:${{ github.repository }}.git
+          deploy_branch: deploy
+          base_dir: ${{ env.DEPLOY_BASE_DIR }}
+          generate_app_key: 'true'
+          app_key_prefix: 'true'
+          health_path: /up
+          env_vars: |
+            BOOKING_DOMAIN=booking.hidev.app
+            APP_URL=https://booking.hidev.app
+            AUTH_OTP_CODE=${{ secrets.AUTH_OTP_CODE }}
+            BOOKING_WEBHOOK_URL=${{ secrets.BOOKING_WEBHOOK_URL || 'null' }}
+            BOOKING_WEBHOOK_SIMULATE=${{ secrets.BOOKING_WEBHOOK_SIMULATE || (secrets.BOOKING_WEBHOOK_URL && 'false' || 'true') }}

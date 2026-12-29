@@ -1,0 +1,680 @@
+/* Responsive behavior. Keep each block grouped by feature ownership. */
+@media (max-width: 900px) {
+  .header-inner {
+    @apply flex-wrap gap-3;
+  }
+
+  .main-nav {
+    @apply order-3 w-full justify-start border-t border-line pt-2;
+  }
+
+  .hero-section {
+    @apply grid-cols-1 gap-8 p-8;
+  }
+
+  .hero-copy h1 {
+    @apply text-5xl;
+  }
+
+  .terminal-workspace {
+    @apply grid-cols-1;
+  }
+
+  .calendar-page {
+    @apply px-5 pb-24;
+  }
+
+  /* Reserve the bottom-action area when the browser scrolls a chosen slot into view. */
+  html:has(.calendar-page) {
+    @apply scroll-pb-24;
+  }
+
+  .calendar-booking-layout {
+    @apply grid-cols-1 gap-4 py-4;
+  }
+
+  /* Tablet and mobile use one booking flow: select a slot, then open the dock. */
+  .booking-aside {
+    @apply hidden;
+  }
+
+  .booking-aside.mobile-booking-open {
+    @apply fixed inset-0 z-40 flex items-end justify-center bg-slate-950/40 p-0;
+  }
+
+  .booking-aside.mobile-booking-open .booking-form-panel {
+    @apply static max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-b-none rounded-t-xl;
+  }
+
+  .booking-aside.mobile-booking-open .booking-modal-close {
+    @apply mb-3 inline-grid;
+  }
+
+  .calendar-mobile-dock {
+    @apply fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 border-t border-line bg-white px-4 py-3 shadow-lg;
+  }
+
+  .calendar-mobile-dock small,
+  .calendar-mobile-dock strong {
+    @apply block;
+  }
+
+  .calendar-mobile-dock small {
+    @apply text-[10px] font-semibold uppercase tracking-wider text-muted;
+  }
+
+  .calendar-mobile-dock strong {
+    @apply mt-0.5 text-sm font-semibold;
+  }
+
+  .calendar-mobile-dock button {
+    @apply inline-flex min-h-10 items-center gap-2 rounded-md bg-brand px-3 text-sm font-semibold text-white;
+  }
+
+  .terminal-aside {
+    @apply grid grid-cols-2;
+  }
+
+  .auth-layout,
+  .client-login-layout {
+    @apply grid-cols-1;
+  }
+
+  .auth-aside {
+    @apply hidden;
+  }
+
+  .auth-panel {
+    @apply h-full min-h-0 py-3;
+  }
+
+  .calendar-hero {
+    @apply items-start flex-col gap-4 py-6;
+  }
+
+  .calendar-provider-block {
+    @apply max-w-[28rem];
+  }
+}
+
+@media (max-width: 640px) {
+  .header-inner {
+    @apply px-4;
+  }
+
+  .main-nav {
+    @apply gap-0;
+  }
+
+  .nav-link {
+    @apply px-2 text-[13px];
+  }
+
+  .header-actions {
+    @apply ml-auto;
+  }
+
+  .header-cta {
+    @apply inline-flex gap-1 px-2 text-xs;
+  }
+
+  .header-login {
+    @apply hidden;
+  }
+
+  .page-frame {
+    @apply px-4 py-6;
+  }
+
+  .calendar-root .page-frame {
+    @apply p-0;
+  }
+
+  .auth-root .page-frame.auth-route-frame {
+    @apply p-0;
+  }
+
+  .footer-inner {
+    @apply flex-col items-start gap-1 px-4;
+  }
+
+  .hero-section {
+    @apply rounded-2xl p-6;
+  }
+
+  .hero-copy h1 {
+    @apply text-[2.4rem] leading-[1.08];
+  }
+
+  .hero-visual {
+    @apply flex min-h-0 pb-8;
+  }
+
+  .benefit-grid {
+    @apply grid-cols-1;
+  }
+
+  .section-heading h2 {
+    @apply text-2xl;
+  }
+
+  .section-heading {
+    @apply flex-col items-start gap-4;
+  }
+
+  .hero-lead {
+    @apply text-base leading-7;
+  }
+
+  .hero-proof {
+    @apply mt-7;
+  }
+
+  .preview-body {
+    @apply p-4;
+  }
+
+  .preview-badge {
+    @apply hidden;
+  }
+
+  .cta-strip {
+    @apply flex-col items-start p-6;
+  }
+
+  .cta-strip h2 {
+    @apply text-2xl;
+  }
+
+  .auth-panel {
+    @apply px-3 py-2;
+  }
+
+  .auth-card,
+  .client-login-card {
+    @apply rounded-2xl px-4 py-4 shadow-md shadow-slate-200/50;
+  }
+
+  .auth-brand {
+    @apply mb-2;
+  }
+
+  .auth-brand .brand-mark {
+    @apply size-8;
+  }
+
+  .auth-brand .brand-text strong {
+    @apply text-lg;
+  }
+
+  .auth-admin-card {
+    @apply h-[calc(100%_-_0.5rem)] min-h-0;
+  }
+
+  .auth-admin-card .auth-card-heading {
+    @apply mb-2 min-h-[5.5rem];
+  }
+
+  .auth-admin-card .auth-card-heading h2 {
+    @apply mb-1 mt-1 text-2xl;
+  }
+
+  .auth-tabs {
+    @apply mb-2;
+  }
+
+  .auth-tabs button {
+    @apply min-h-9;
+  }
+
+  .auth-admin-card .form-stack {
+    @apply gap-2;
+  }
+
+  .auth-admin-card .form-grid-two,
+  .client-login-card .form-grid-two {
+    @apply grid-cols-2 gap-2;
+  }
+
+  .auth-admin-card .field,
+  .client-login-card .field {
+    @apply gap-1;
+  }
+
+  .auth-admin-card .field label,
+  .client-login-card .field label {
+    @apply text-xs leading-4;
+  }
+
+  .auth-admin-card .field input,
+  .client-login-card .field input,
+  .auth-admin-card .input-with-icon input,
+  .client-login-card .input-with-icon input {
+    @apply min-h-10 px-2 text-sm;
+  }
+
+  .auth-admin-card .input-with-icon input,
+  .client-login-card .input-with-icon input {
+    @apply pl-9;
+  }
+
+  .auth-admin-card .input-with-icon > svg,
+  .client-login-card .input-with-icon > svg {
+    @apply left-2 size-4;
+  }
+
+  .auth-admin-card .auth-help-note,
+  .client-login-card .auth-help-note {
+    @apply mt-2 text-[11px] leading-4;
+  }
+
+  .auth-admin-card .auth-back,
+  .client-login-card .auth-back {
+    @apply pt-2 text-xs;
+  }
+
+  .terminal-dashboard {
+    @apply px-4 py-4;
+  }
+
+  .terminal-topbar {
+    @apply items-start;
+  }
+
+  .terminal-account-name {
+    @apply hidden;
+  }
+
+  .terminal-logout span {
+    @apply hidden;
+  }
+
+  .terminal-intro {
+    @apply py-5;
+  }
+
+  .terminal-intro h1 {
+    @apply text-2xl;
+  }
+
+  .terminal-schedule-card,
+  .terminal-share-card,
+  .terminal-summary-card {
+    @apply p-4;
+  }
+
+  .terminal-days-grid {
+    @apply grid-cols-4 gap-1;
+  }
+
+  .terminal-day {
+    @apply min-h-11 text-xs;
+  }
+
+  .terminal-time-fields {
+    @apply grid-cols-1;
+  }
+
+  .terminal-time-connector {
+    @apply hidden;
+  }
+
+  .terminal-aside {
+    @apply grid-cols-1;
+  }
+
+  .terminal-save-button {
+    @apply w-full;
+  }
+
+  .calendar-page {
+    @apply px-4 pb-24;
+  }
+
+  .calendar-topbar {
+    @apply min-h-14;
+  }
+
+  .calendar-hero {
+    @apply gap-4 px-4 py-5;
+  }
+
+  .calendar-hero-copy h1 {
+    @apply text-2xl;
+  }
+
+  .calendar-provider-card {
+    @apply w-full;
+  }
+
+  .calendar-provider-block {
+    @apply w-full;
+  }
+
+  .calendar-board,
+  .booking-form-panel {
+    @apply p-4;
+  }
+
+  .calendar-date-option {
+    @apply min-h-14 text-xs;
+  }
+
+  .calendar-time-heading {
+    @apply flex-wrap items-start gap-2;
+  }
+
+  .calendar-time-heading > div:first-child {
+    @apply w-full;
+  }
+
+  .calendar-slot-pager {
+    @apply ml-auto;
+  }
+
+  .calendar-slot-grid {
+    @apply grid-cols-3;
+  }
+
+  .calendar-legend {
+    @apply gap-3;
+  }
+
+  .client-cabinet-content {
+    @apply space-y-4 px-4 py-4;
+  }
+
+  .dashboard-heading,
+  .bookings-panel-heading {
+    @apply items-start flex-col;
+  }
+
+  .client-heading {
+    @apply px-5 py-5;
+  }
+
+  .panel,
+  .client-bookings-panel {
+    @apply p-4;
+  }
+
+  .filter-tabs {
+    @apply grid w-full grid-cols-2;
+  }
+
+  .filter-tabs button {
+    @apply flex-1 px-1 text-[13px];
+  }
+
+  .client-booking-item {
+    @apply grid-cols-[48px_minmax(0,1fr)] gap-3;
+  }
+
+  .booking-list,
+  .bookings-empty {
+    @apply min-h-[36rem];
+  }
+
+  .booking-date-tile {
+    @apply min-h-14;
+  }
+
+  .booking-item-action {
+    @apply col-span-2 min-h-8 justify-end;
+  }
+
+  .booking-pagination {
+    @apply gap-2;
+  }
+
+  .time-picker-dialog {
+    @apply p-5;
+  }
+
+  .time-picker-stepper-controls {
+    @apply gap-1;
+  }
+
+  .time-picker-stepper-controls input {
+    @apply min-w-10 px-1;
+  }
+
+  .otp-dialog {
+    @apply p-5;
+  }
+}
+
+/* Keep the booking controls in view on short landscape tablets. */
+@media (min-width: 901px) and (max-width: 1279px) and (max-height: 700px) {
+  .calendar-topbar {
+    @apply min-h-14;
+  }
+
+  .calendar-hero {
+    @apply py-2;
+  }
+
+  .calendar-booking-layout {
+    @apply py-3;
+  }
+
+  .calendar-board,
+  .booking-form-panel {
+    @apply p-4;
+  }
+
+  .calendar-board-heading {
+    @apply mb-2 pb-2;
+  }
+
+  .calendar-date-option {
+    @apply min-h-14 gap-0.5 py-1;
+  }
+
+  .calendar-time-heading {
+    @apply mt-3 pt-3;
+  }
+
+  .booking-form-heading h2 {
+    @apply mb-2;
+  }
+
+  .selected-slot-summary {
+    @apply mb-2 p-2;
+  }
+
+  .booking-form-panel .form-stack {
+    @apply gap-2;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    @apply scroll-auto transition-none animate-none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calendar-date-step-next {
+    @apply animate-date-step-next-reduced;
+  }
+
+  .calendar-date-step-previous {
+    @apply animate-date-step-previous-reduced;
+  }
+}
+
+
+/* Authentication pages stay within the viewport; compact the content instead of scrolling. */
+@media (max-height: 700px) {
+  .auth-aside {
+    @apply py-4;
+  }
+
+  .auth-aside-content {
+    @apply py-2;
+  }
+
+  .auth-aside-content h1 {
+    @apply mb-3 mt-3 text-3xl;
+  }
+
+  .auth-aside-features {
+    @apply mt-4;
+  }
+
+  .auth-aside-feature {
+    @apply py-2;
+  }
+
+  .auth-aside-note {
+    @apply mt-3;
+  }
+
+  .auth-panel {
+    @apply py-2;
+  }
+
+  .auth-admin-card {
+    @apply min-h-0 px-6 py-4;
+  }
+
+  .auth-admin-card .auth-card-heading {
+    @apply mb-2 min-h-[5.5rem];
+  }
+
+  .auth-admin-card .auth-tabs {
+    @apply mb-2;
+  }
+
+  .auth-admin-card .form-stack {
+    @apply gap-2;
+  }
+
+  .auth-admin-card .auth-help-note {
+    @apply mt-2;
+  }
+
+  .auth-admin-card .auth-back {
+    @apply pt-2;
+  }
+
+  .auth-admin-card .auth-submit {
+    @apply min-h-10;
+  }
+
+  .client-login-card {
+    @apply px-4 py-4;
+  }
+
+  .client-login-card .auth-brand {
+    @apply mb-2;
+  }
+
+  .client-login-card .auth-card-heading {
+    @apply mb-3 min-h-0;
+  }
+
+  .client-login-card .auth-card-heading h2 {
+    @apply mb-1 mt-1 text-2xl;
+  }
+
+  .client-login-card .form-stack {
+    @apply gap-2;
+  }
+
+  .client-login-card .field {
+    @apply gap-1;
+  }
+
+  .client-login-card .field label {
+    @apply text-xs leading-4;
+  }
+
+  .client-login-card .auth-submit {
+    @apply min-h-10;
+  }
+
+  .client-login-card .auth-help-note {
+    @apply mt-2;
+  }
+
+  .client-login-card .auth-back {
+    @apply mt-2 pt-2;
+  }
+}
+
+@media (max-height: 620px) and (max-width: 1279px) {
+  .auth-admin-card .auth-brand {
+    @apply hidden;
+  }
+
+  .auth-admin-card .auth-card-heading {
+    @apply min-h-[4.75rem];
+  }
+
+  .auth-admin-card .auth-card-heading h2 {
+    @apply text-xl;
+  }
+
+  .auth-admin-card .auth-card-heading > p:last-child {
+    @apply text-xs leading-4;
+  }
+
+  .auth-admin-card .auth-back {
+    @apply mt-2;
+  }
+
+  .client-login-card .auth-brand {
+    @apply hidden;
+  }
+
+  .client-login-card .auth-card-heading {
+    @apply mb-2;
+  }
+
+  .client-login-card .auth-card-heading h2 {
+    @apply text-xl;
+  }
+
+  .client-login-card .auth-card-heading > p:last-child {
+    @apply text-xs leading-4;
+  }
+}
+
+@media (max-width: 360px) {
+  .calendar-board {
+    @apply p-3;
+  }
+
+  .calendar-date-grid {
+    @apply gap-1;
+  }
+
+  .calendar-date-option {
+    @apply min-h-12 gap-0.5 px-0 py-1 text-[11px];
+  }
+
+  .calendar-date-option > span {
+    @apply text-[10px];
+  }
+
+  .calendar-date-option > strong {
+    @apply text-xs;
+  }
+
+  .calendar-date-option > small {
+    @apply text-[9px];
+  }
+
+  .calendar-date-pager {
+    @apply gap-0.5;
+  }
+
+  .calendar-pager button {
+    @apply size-7;
+  }
+}

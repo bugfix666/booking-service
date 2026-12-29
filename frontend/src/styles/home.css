@@ -1,0 +1,277 @@
+/* Landing page: a product preview and a calm, high-contrast hierarchy. */
+@layer components {
+  .home-page {
+    @apply space-y-20 pb-12;
+  }
+
+  .hero-section {
+    @apply relative isolate grid min-h-[38rem] grid-cols-2 items-center gap-8 overflow-hidden rounded-[1.75rem] bg-[#112d43] px-16 py-16;
+  }
+
+  .hero-copy {
+    @apply relative z-10 max-w-2xl;
+  }
+
+  .hero-kicker {
+    @apply mb-7 flex items-center gap-2 text-xs font-bold tracking-[0.16em] text-[#c8e3ee];
+  }
+
+  .hero-kicker span {
+    @apply size-2 rounded-full bg-[#a5e1cd];
+  }
+
+  .hero-copy h1 {
+    @apply mb-6 text-[4.25rem] font-semibold leading-[1.05] tracking-[-0.045em] text-white;
+  }
+
+  .hero-copy h1 span {
+    @apply text-[#a6d9e8];
+  }
+
+  .hero-lead {
+    @apply mb-8 max-w-lg text-lg leading-8 text-[#d3e2e9];
+  }
+
+  .hero-actions {
+    @apply flex flex-wrap items-center gap-4;
+  }
+
+  .hero-primary-action,
+  .hero-secondary-action,
+  .cta-action {
+    @apply inline-flex min-h-14 items-center justify-center gap-3 rounded-xl px-5 text-base font-semibold transition-colors;
+  }
+
+  .hero-primary-action {
+    @apply bg-[#b9e3d1] text-[#102d39] hover:bg-[#d2efdf];
+  }
+
+  .hero-secondary-action {
+    @apply text-white hover:bg-white/10;
+  }
+
+  .hero-proof {
+    @apply mt-10 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm leading-6 text-[#c5d9e2];
+  }
+
+  .hero-proof > svg {
+    @apply text-[#b9e3d1];
+  }
+
+  .hero-proof > span {
+    @apply size-1 rounded-full bg-[#94aebb];
+  }
+
+  .hero-visual {
+    @apply relative flex min-h-[29rem] flex-col items-center justify-center;
+  }
+
+  .hero-orbit {
+    @apply pointer-events-none absolute rounded-full border border-white/10;
+  }
+
+  .hero-orbit-one {
+    @apply size-[31rem];
+  }
+
+  .hero-orbit-two {
+    @apply size-[39rem] bg-[#34657c]/20;
+  }
+
+  .calendar-preview {
+    @apply relative z-10 w-full max-w-[27rem] overflow-hidden rounded-2xl border border-white/70 bg-white text-ink shadow-2xl;
+  }
+
+  .preview-window-bar {
+    @apply flex h-10 items-center gap-1.5 border-b border-line bg-[#f7fafb] px-5;
+  }
+
+  .preview-window-bar > span {
+    @apply size-2 rounded-full bg-slate-300;
+  }
+
+  .preview-window-bar small {
+    @apply ml-auto text-[10px] font-semibold tracking-widest text-muted;
+  }
+
+  .preview-body {
+    @apply p-6;
+  }
+
+  .preview-topline,
+  .preview-date-row,
+  .preview-person {
+    @apply flex items-center justify-between gap-3;
+  }
+
+  .preview-person {
+    @apply justify-start;
+  }
+
+  .avatar {
+    @apply grid size-11 shrink-0 place-items-center rounded-full bg-brand-soft text-base font-semibold text-brand;
+  }
+
+  .avatar-dark {
+    @apply bg-[#d9e9e9] text-[#234c56];
+  }
+
+  .preview-person strong,
+  .preview-person small {
+    @apply block;
+  }
+
+  .preview-person strong {
+    @apply text-sm font-semibold;
+  }
+
+  .preview-person small,
+  .preview-date-row small {
+    @apply text-xs text-muted;
+  }
+
+  .preview-badge {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-[#e6f4ec] px-2.5 py-1 text-xs font-medium text-[#246647];
+  }
+
+  .preview-badge span {
+    @apply size-1.5 rounded-full bg-[#398561];
+  }
+
+  .preview-divider {
+    @apply my-5 border-t border-line;
+  }
+
+  .preview-date-row strong {
+    @apply mt-1 block text-base font-semibold;
+  }
+
+  .preview-date-arrows {
+    @apply text-2xl text-muted;
+  }
+
+  .preview-days {
+    @apply mt-4 grid grid-cols-7 gap-1 text-center;
+  }
+
+  .preview-days > span {
+    @apply flex min-h-16 flex-col items-center justify-center gap-1 rounded-lg text-sm text-ink;
+  }
+
+  .preview-days small {
+    @apply text-[10px] font-semibold text-muted;
+  }
+
+  .preview-days .day-selected {
+    @apply bg-[#315a7d] text-white;
+  }
+
+  .preview-days .day-selected small {
+    @apply text-white;
+  }
+
+  .preview-time-heading {
+    @apply mt-6 border-t border-line pt-5;
+  }
+
+  .preview-duration {
+    @apply inline-flex items-center gap-1 text-xs text-muted;
+  }
+
+  .preview-slots {
+    @apply mt-3 grid grid-cols-3 gap-2;
+  }
+
+  .preview-slots span {
+    @apply rounded-lg border border-line px-2 py-2.5 text-center text-sm font-semibold text-brand;
+  }
+
+  .preview-slots .slot-selected {
+    @apply border-brand bg-brand text-white;
+  }
+
+  .hero-note {
+    @apply relative z-20 mt-4 flex items-center gap-3 self-end rounded-xl border border-white bg-[#f5faf7] px-4 py-3 text-ink shadow-xl;
+  }
+
+  .hero-note-icon {
+    @apply grid size-9 place-items-center rounded-full bg-[#d9f0e2] text-[#246647];
+  }
+
+  .hero-note strong,
+  .hero-note small {
+    @apply block;
+  }
+
+  .hero-note strong {
+    @apply text-sm;
+  }
+
+  .hero-note small {
+    @apply text-xs text-muted;
+  }
+
+  .benefits-section {
+    @apply space-y-8;
+  }
+
+  .home-section-kicker {
+    @apply mb-3 text-xs font-bold tracking-[0.14em] text-brand;
+  }
+
+  .section-heading {
+    @apply flex items-end justify-between gap-8;
+  }
+
+  .section-heading h2 {
+    @apply mb-0 text-4xl leading-tight tracking-tight;
+  }
+
+  .section-heading > p {
+    @apply mb-1 max-w-xs text-base leading-7 text-muted;
+  }
+
+  .benefit-grid {
+    @apply grid grid-cols-3 gap-4;
+  }
+
+  .benefit-card {
+    @apply min-h-56 rounded-2xl border border-line bg-white p-6;
+  }
+
+  .benefit-card-top {
+    @apply mb-10 flex items-start justify-between;
+  }
+
+  .benefit-icon {
+    @apply grid size-12 place-items-center rounded-xl bg-[#e8f1f3] text-brand;
+  }
+
+  .benefit-card h3 {
+    @apply mb-2 text-xl;
+  }
+
+  .benefit-card p {
+    @apply mb-0 text-base leading-7 text-muted;
+  }
+
+  .benefit-index {
+    @apply text-xs font-semibold tracking-widest text-muted;
+  }
+
+  .cta-strip {
+    @apply flex items-center justify-between gap-6 rounded-[1.5rem] bg-[#dcece9] px-10 py-9;
+  }
+
+  .cta-strip h2 {
+    @apply mb-2 text-3xl;
+  }
+
+  .cta-strip p:last-child {
+    @apply mb-0 text-base text-muted;
+  }
+
+  .cta-action {
+    @apply shrink-0 bg-[#173b51] text-white hover:bg-[#28546a];
+  }
+}

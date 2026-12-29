@@ -1,0 +1,9 @@
+*.sh text eol=lf
+*.php text eol=lf
+/Makefile text eol=lf
+/.env.example text eol=lf
+/docker-compose.prod.yml text eol=lf
+/infra/Caddyfile.template text eol=lf
+/frontend/** text=auto eol=lf
+/backend/.env.example text eol=lf
+/backend/.env.testing text eol=lf

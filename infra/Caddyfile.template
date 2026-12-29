@@ -1,0 +1,22 @@
+# slot: __SLOT__
+__DOMAIN__ {
+    encode zstd gzip
+    header {
+        -Server
+        X-Frame-Options SAMEORIGIN
+        X-Content-Type-Options nosniff
+        Referrer-Policy strict-origin-when-cross-origin
+    }
+    handle /api/* {
+        reverse_proxy 127.0.0.1:__PORT__
+    }
+    handle /assets/* {
+        root * __ASSETS_ROOT__
+        file_server
+    }
+    handle {
+        root * __FRONTEND__
+        try_files {path} /index.html
+        file_server
+    }
+}

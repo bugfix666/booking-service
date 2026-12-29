@@ -1,0 +1,201 @@
+/* Component styles are expressed only with Tailwind @apply utilities. */
+@layer components {
+  /* Client cabinet */
+  .client-cabinet-page {
+    @apply h-full min-h-0 w-full overflow-y-auto [scrollbar-gutter:stable];
+  }
+
+  .client-cabinet-content {
+    @apply mx-auto w-full max-w-7xl space-y-6 px-6 py-6;
+  }
+
+  .client-cabinet-topbar {
+    @apply flex items-center justify-between border-b border-line pb-5;
+  }
+
+  .client-back-home {
+    @apply rounded-xl px-3 py-2 text-base font-medium text-muted hover:bg-white hover:text-brand;
+  }
+
+  .dashboard-heading {
+    @apply relative flex items-end justify-between gap-4 overflow-hidden rounded-2xl bg-[#112d43] px-7 py-7;
+  }
+
+  .client-heading::after {
+    @apply pointer-events-none absolute -right-10 -top-20 size-52 rounded-full border border-white/10 bg-white/5 content-[''];
+  }
+
+  .client-heading > * {
+    @apply relative z-10;
+  }
+
+  .client-heading .eyebrow {
+    @apply text-[#b9e3d1];
+  }
+
+  .client-heading h1 {
+    @apply mb-2 text-3xl text-white;
+  }
+
+  .client-heading .page-lead {
+    @apply text-[#d3e2e9];
+  }
+
+  .client-heading .button {
+    @apply rounded-xl border-transparent bg-[#b9e3d1] text-[#173b51] hover:bg-[#d2efdf];
+  }
+
+  .panel,
+  .client-bookings-panel {
+    @apply rounded-2xl border border-line bg-white p-5 shadow-sm shadow-slate-200/50;
+  }
+
+  .bookings-panel-heading {
+    @apply mb-5 flex items-end justify-between gap-4;
+  }
+
+  .bookings-panel-heading h2 {
+    @apply mb-0 text-2xl;
+  }
+
+  .filter-tabs {
+    @apply flex items-center gap-1 rounded-xl bg-[#edf3f3] p-1;
+  }
+
+  .filter-tabs button {
+    @apply rounded-lg px-3 py-2 text-sm font-medium text-muted hover:text-ink;
+  }
+
+  .filter-tabs button.active,
+  .filter-tabs button[aria-selected="true"] {
+    @apply bg-white text-ink shadow-sm;
+  }
+
+  .filter-tabs button span {
+    @apply ml-1 text-subtle;
+  }
+
+  .booking-list-alert {
+    @apply mb-4;
+  }
+
+  .inline-empty {
+    @apply flex flex-col items-center justify-center gap-2 py-10 text-center;
+  }
+
+  .inline-empty h3 {
+    @apply mb-0;
+  }
+
+  .inline-empty p {
+    @apply mb-2 max-w-md text-sm text-muted;
+  }
+
+  .booking-list {
+    @apply min-h-80 divide-y divide-line;
+  }
+
+  .bookings-empty {
+    @apply min-h-80;
+  }
+
+  .client-booking-item {
+    @apply grid grid-cols-[56px_minmax(0,1fr)_auto] items-center gap-4 py-4;
+  }
+
+  .client-booking-item.cancelled {
+    @apply bg-[#f7faf9];
+  }
+
+  .client-booking-item.cancelled .booking-info > p,
+  .client-booking-item.cancelled .booking-time,
+  .client-booking-item.cancelled .booking-date-tile span,
+  .client-booking-item.cancelled .booking-date-tile small {
+    @apply text-muted;
+  }
+
+  .booking-date-tile {
+    @apply flex min-h-16 flex-col items-center justify-center rounded-xl bg-[#edf5f2] py-2;
+  }
+
+  .booking-date-tile span,
+  .booking-date-tile small {
+    @apply text-[10px] font-medium uppercase text-muted;
+  }
+
+  .booking-date-tile strong {
+    @apply text-xl font-semibold leading-6 text-ink;
+  }
+
+  .booking-info {
+    @apply min-w-0;
+  }
+
+  .booking-info-title {
+    @apply flex flex-wrap items-center gap-2;
+  }
+
+  .booking-info-title h3 {
+    @apply mb-0 text-base;
+  }
+
+  .booking-info > p {
+    @apply mb-1 mt-1 text-sm text-muted;
+  }
+
+  .booking-status {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-medium;
+  }
+
+  .booking-status i {
+    @apply size-1.5 rounded-full bg-current;
+  }
+
+  .status-active {
+    @apply bg-success-soft text-success;
+  }
+
+  .status-cancelled {
+    @apply bg-slate-100 text-muted;
+  }
+
+  .booking-time {
+    @apply inline-flex items-center gap-1.5 text-sm font-medium tabular-nums text-ink;
+  }
+
+  .booking-item-action {
+    @apply flex justify-end;
+  }
+
+  .cancel-confirm {
+    @apply flex items-center gap-2 text-xs;
+  }
+
+  .cancel-confirm > span {
+    @apply font-medium text-ink;
+  }
+
+  .booking-pagination {
+    @apply flex items-center justify-between border-t border-line pt-4 text-xs text-muted;
+  }
+
+  .booking-pagination-placeholder {
+    @apply min-h-[49px];
+  }
+
+  .booking-pagination > div {
+    @apply flex items-center gap-3;
+  }
+
+  .booking-pagination button {
+    @apply grid size-8 place-items-center rounded-md border border-line bg-white text-muted hover:bg-slate-50;
+  }
+
+  .booking-pagination strong {
+    @apply font-semibold tabular-nums text-ink;
+  }
+
+  .client-footer-note {
+    @apply mb-0 text-center text-xs text-muted;
+  }
+}

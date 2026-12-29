@@ -1,0 +1,438 @@
+/* Component styles are expressed only with Tailwind @apply utilities. */
+@layer components {
+  /* Public calendar */
+  .calendar-root .page-frame,
+  .calendar-route-frame {
+    @apply w-full max-w-none p-0;
+  }
+
+  .calendar-page {
+    @apply mx-auto min-h-screen w-full max-w-7xl px-6 pb-10 text-ink;
+  }
+
+  .calendar-page-skeleton {
+    @apply pointer-events-none select-none;
+  }
+
+  .calendar-topbar {
+    @apply flex min-h-16 items-center justify-between border-b border-line bg-transparent;
+  }
+
+  .calendar-brand {
+    @apply inline-flex items-center gap-2.5;
+  }
+
+  .calendar-brand-mark {
+    @apply grid size-9 place-items-center rounded-xl bg-[#173b51] text-white;
+  }
+
+  .calendar-brand-copy {
+    @apply flex flex-col leading-none;
+  }
+
+  .calendar-brand-copy strong {
+    @apply text-lg font-bold;
+  }
+
+  .calendar-brand-copy small {
+    @apply mt-0.5 text-[9px] font-semibold tracking-[0.14em] text-muted;
+  }
+
+  .calendar-topbar-note {
+    @apply rounded-xl px-3 py-2 text-sm font-medium text-muted hover:bg-white hover:text-ink;
+  }
+
+  .calendar-hero {
+    @apply flex items-center justify-between gap-6 rounded-2xl bg-[#e6f2ef] px-6 py-7;
+  }
+
+  .calendar-hero-copy h1 {
+    @apply mb-1 text-3xl;
+  }
+
+  .calendar-hero-copy > p:last-child {
+    @apply mb-0 text-sm text-muted;
+  }
+
+  .calendar-overline,
+  .calendar-section-kicker {
+    @apply mb-2 text-xs font-semibold uppercase tracking-[0.12em] text-brand;
+  }
+
+  .calendar-provider-block {
+    @apply w-full max-w-[25rem] shrink-0;
+  }
+
+  .calendar-provider-card {
+    @apply flex min-w-0 w-full items-center gap-3 rounded-xl border border-white bg-white/80 px-4 py-3;
+  }
+
+  .calendar-provider-avatar {
+    @apply grid size-10 place-items-center rounded-full bg-[#dceee8] text-sm font-semibold text-[#214d47];
+  }
+
+  .calendar-provider-copy {
+    @apply flex min-w-0 flex-col;
+  }
+
+  .calendar-provider-copy strong {
+    @apply truncate text-sm font-semibold;
+  }
+
+  .calendar-provider-copy small {
+    @apply mt-0.5 text-xs text-muted;
+  }
+
+  .calendar-provider-copy > span {
+    @apply truncate text-xs text-muted;
+  }
+
+  .calendar-provider-meta {
+    @apply mt-1 flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted;
+  }
+
+  .calendar-booking-layout {
+    @apply grid min-w-0 grid-cols-[minmax(0,1fr)_minmax(290px,360px)] items-start gap-5 py-6;
+  }
+
+  .calendar-board,
+  .booking-form-panel,
+  .calendar-success-card,
+  .calendar-no-schedule {
+    @apply min-w-0 rounded-2xl border border-line bg-white p-5 shadow-sm shadow-slate-200/50;
+  }
+
+  .calendar-board-heading {
+    @apply mb-5 border-b border-line pb-4;
+  }
+
+  .calendar-board-heading h2 {
+    @apply mb-0 text-lg;
+  }
+
+  .calendar-empty-slots,
+  .calendar-no-schedule {
+    @apply flex flex-col items-center justify-center gap-2 py-12 text-center;
+  }
+
+  .calendar-empty-slots > span,
+  .calendar-error-mark {
+    @apply grid size-12 place-items-center rounded-lg bg-brand-soft text-brand;
+  }
+
+  .calendar-empty-slots h3,
+  .calendar-no-schedule h2 {
+    @apply mb-0;
+  }
+
+  .calendar-empty-slots p,
+  .calendar-no-schedule p {
+    @apply mb-0 text-sm text-muted;
+  }
+
+  .calendar-date-heading,
+  .calendar-time-heading {
+    @apply flex items-center justify-between gap-3;
+  }
+
+  .calendar-date-heading {
+    @apply mb-3 text-xs font-semibold uppercase tracking-wider text-muted;
+  }
+
+  .calendar-date-viewport {
+    @apply overflow-hidden;
+  }
+
+  .calendar-date-grid {
+    @apply grid grid-cols-7 gap-2;
+  }
+
+  .calendar-date-step-idle {
+    @apply w-full grid-cols-7 animate-none;
+  }
+
+  .calendar-date-step-next {
+    @apply w-[calc(100%_+_((100%_+_0.5rem)_/_7))] grid-cols-8 animate-date-step-next opacity-100;
+  }
+
+  .calendar-date-step-previous {
+    @apply w-[calc(100%_+_((100%_+_0.5rem)_/_7))] grid-cols-8 animate-date-step-previous opacity-100;
+  }
+
+  .calendar-date-option {
+    @apply flex min-h-16 min-w-0 flex-col items-center justify-center gap-1 rounded-xl border border-line bg-white px-1 py-2 text-sm font-semibold text-ink hover:border-brand hover:bg-brand-soft;
+  }
+
+  .calendar-date-option.active,
+  .calendar-date-option[aria-pressed="true"] {
+    @apply border-brand bg-brand text-white;
+  }
+
+  .calendar-date-option > i {
+    @apply text-[10px] not-italic font-medium text-muted;
+  }
+
+  .calendar-date-option.active > i,
+  .calendar-date-option[aria-pressed="true"] > i {
+    @apply text-white/90;
+  }
+
+  .calendar-date-pager,
+  .calendar-pager,
+  .calendar-slot-pager {
+    @apply inline-flex items-center gap-1;
+  }
+
+  .calendar-pager button,
+  .calendar-slot-pager button {
+    @apply grid size-8 place-items-center rounded-md border border-line bg-white text-muted hover:bg-slate-50 hover:text-ink;
+  }
+
+  .calendar-pager button:disabled,
+  .calendar-slot-pager button:disabled,
+  .booking-pagination button:disabled {
+    @apply cursor-not-allowed border-line bg-slate-100 text-muted opacity-100;
+  }
+
+  .calendar-time-heading {
+    @apply mt-6 mb-3 flex items-center justify-between gap-3 border-t border-line pt-5;
+  }
+
+  .calendar-time-heading > div:first-child {
+    @apply min-w-0;
+  }
+
+  .calendar-time-heading h3 {
+    @apply mb-0 text-base font-semibold;
+  }
+
+  .calendar-time-heading > div:first-child > span {
+    @apply text-xs font-semibold uppercase tracking-wider text-muted;
+  }
+
+  .calendar-slot-grid {
+    @apply grid min-w-0 grid-cols-4 gap-2;
+  }
+
+  .calendar-slot {
+    @apply flex min-h-14 min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl border border-line bg-white px-2 py-2 text-sm font-semibold tabular-nums text-brand hover:border-brand hover:bg-brand-soft;
+  }
+
+  .calendar-slot > span {
+    @apply leading-5;
+  }
+
+  .calendar-slot > small {
+    @apply text-[11px] font-medium leading-4 text-muted;
+  }
+
+  .calendar-slot.selected,
+  .calendar-slot.selected:hover,
+  .calendar-slot[aria-pressed="true"],
+  .calendar-slot[aria-pressed="true"]:hover {
+    @apply border-brand bg-brand text-white;
+  }
+
+  .calendar-slot.selected > small,
+  .calendar-slot[aria-pressed="true"] > small {
+    @apply text-white/90;
+  }
+
+  .calendar-slot.unavailable {
+    @apply cursor-not-allowed border-line bg-slate-100 text-muted opacity-100;
+  }
+
+  .calendar-slot-pager {
+    @apply inline-flex shrink-0 items-center gap-2;
+  }
+
+  .calendar-slot-pager > span {
+    @apply whitespace-nowrap text-xs text-muted;
+  }
+
+  .calendar-legend {
+    @apply mt-5 flex flex-wrap items-center gap-4 border-t border-line pt-4 text-xs text-muted;
+  }
+
+  .calendar-legend > span {
+    @apply inline-flex items-center gap-2;
+  }
+
+  .calendar-legend-free,
+  .calendar-legend-selected {
+    @apply inline-block size-2 rounded-full;
+  }
+
+  .calendar-legend-free {
+    @apply border border-brand bg-white;
+  }
+
+  .calendar-legend-selected {
+    @apply bg-brand;
+  }
+
+  .calendar-duration {
+    @apply ml-auto;
+  }
+
+  .booking-aside {
+    @apply min-w-0;
+  }
+
+  .booking-form-panel {
+    @apply sticky top-24;
+  }
+
+  .booking-modal-close {
+    @apply ml-auto hidden;
+  }
+
+  .booking-form-heading h2 {
+    @apply mb-4 text-lg;
+  }
+
+  .selected-slot-summary {
+    @apply mb-5 rounded-md border border-brand/20 bg-brand-soft p-3;
+  }
+
+  .selected-slot-summary small {
+    @apply block text-[10px] font-semibold uppercase tracking-wider text-brand;
+  }
+
+  .selected-slot-summary strong {
+    @apply mt-1 block text-base font-semibold text-ink;
+  }
+
+  .booking-form-alert {
+    @apply mb-3;
+  }
+
+  .secure-note {
+    @apply mb-0 mt-3 text-xs leading-5 text-muted;
+  }
+
+  .booking-placeholder {
+    @apply flex min-h-64 flex-col items-center justify-center rounded-lg border border-dashed border-line bg-slate-50 p-5 text-center;
+  }
+
+  .booking-placeholder p:last-child {
+    @apply mb-0 text-sm text-muted;
+  }
+
+  .calendar-mobile-dock {
+    @apply hidden;
+  }
+
+  /* Loading skeleton shares the public calendar's structural layout classes. */
+  .calendar-page-skeleton .calendar-provider-avatar.is-skeleton {
+    @apply animate-pulse bg-slate-100 text-transparent;
+  }
+
+  .calendar-page-skeleton .calendar-skeleton-provider-name {
+    @apply block h-4 w-36 animate-pulse rounded-sm bg-slate-100 text-transparent;
+  }
+
+  .calendar-page-skeleton .calendar-skeleton-provider-subtitle {
+    @apply block h-3 w-28 animate-pulse rounded-sm bg-slate-100 text-transparent;
+  }
+
+  .calendar-page-skeleton .calendar-skeleton-provider-meta {
+    @apply inline-block h-3 animate-pulse rounded-sm bg-slate-100 text-transparent;
+  }
+
+  .calendar-page-skeleton .calendar-skeleton-provider-meta-1 {
+    @apply w-14;
+  }
+
+  .calendar-page-skeleton .calendar-skeleton-provider-meta-2 {
+    @apply w-24;
+  }
+
+  .calendar-page-skeleton .calendar-skeleton-provider-meta-3 {
+    @apply w-20;
+  }
+
+  .calendar-page-skeleton .calendar-date-option.is-skeleton {
+    @apply animate-pulse border-slate-200 bg-slate-100 text-transparent;
+  }
+
+  .calendar-page-skeleton .calendar-date-option.is-skeleton > * {
+    @apply invisible;
+  }
+
+  .calendar-page-skeleton .calendar-date-option.is-skeleton.active {
+    @apply border-brand/30 bg-brand-soft;
+  }
+
+  .calendar-page-skeleton .calendar-slot.is-skeleton {
+    @apply animate-pulse border-slate-200 bg-slate-100 text-transparent;
+  }
+
+  .calendar-page-skeleton .calendar-slot.is-skeleton > * {
+    @apply invisible;
+  }
+
+  .calendar-page-skeleton .calendar-pager button {
+    @apply border-slate-200 bg-slate-100 text-transparent;
+  }
+
+  .calendar-page-skeleton .calendar-legend i {
+    @apply animate-pulse border-transparent bg-slate-100;
+  }
+
+  .calendar-page-skeleton .calendar-legend > span {
+    @apply text-transparent;
+  }
+
+  .calendar-initial-loading {
+    @apply mx-auto flex min-h-screen w-full max-w-7xl flex-col items-center justify-center gap-3 bg-canvas px-6 text-sm text-muted;
+  }
+
+  .calendar-initial-loading .spinner {
+    @apply size-6 animate-spin rounded-full border-2 border-brand/20 border-t-brand;
+  }
+
+  .calendar-loading {
+    @apply mx-auto flex min-h-screen w-full max-w-7xl items-center justify-center bg-canvas px-6 py-10 text-sm text-muted;
+  }
+
+  .calendar-loading-error {
+    @apply flex min-h-screen flex-col items-center justify-center gap-3 px-6 text-center;
+  }
+
+  .calendar-loading-error h1 {
+    @apply mb-0 text-2xl;
+  }
+
+  .calendar-loading-error p {
+    @apply text-sm text-muted;
+  }
+
+  .calendar-error-mark {
+    @apply size-14;
+  }
+
+  .calendar-success-card {
+    @apply mx-auto mt-8 flex max-w-xl flex-col items-center gap-3 p-8 text-center;
+  }
+
+  .calendar-success-mark {
+    @apply grid size-14 place-items-center rounded-full bg-success-soft text-success;
+  }
+
+  .calendar-success-card h2 {
+    @apply mb-0 text-2xl;
+  }
+
+  .calendar-success-card > p:not(.calendar-overline) {
+    @apply mb-0 text-sm text-muted;
+  }
+
+  .calendar-success-details {
+    @apply my-3 flex flex-wrap justify-center gap-4 border-y border-line py-4 text-sm text-ink;
+  }
+
+  .calendar-success-details span {
+    @apply inline-flex items-center gap-2;
+  }
+}

@@ -1,0 +1,45 @@
+/* Shared design tokens and animation definitions. */
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-canvas: #f5f7fa;
+  --color-surface: #ffffff;
+  --color-ink: #172235;
+  --color-muted: #5f6b7b;
+  --color-subtle: #5f6b7b;
+  --color-line: #e2e8f0;
+  --color-brand: #315a7d;
+  --color-brand-strong: #244663;
+  --color-brand-soft: #edf3f8;
+  --color-success: #247a57;
+  --color-success-soft: #edf8f2;
+  --color-danger: #b42318;
+  --color-danger-soft: #fff1f0;
+  --color-warning: #9a6700;
+  --color-warning-soft: #fff8e6;
+  --animate-date-step-next: date-step-next 300ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  --animate-date-step-previous: date-step-previous 300ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  --animate-date-step-next-reduced: date-step-next 1ms step-end both;
+  --animate-date-step-previous-reduced: date-step-previous 1ms step-end both;
+  --animate-modal-scrim-in: modal-scrim-in 220ms ease-out both;
+  --animate-modal-panel-in: modal-panel-in 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes modal-scrim-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes modal-panel-in {
+    from { opacity: 0; transform: scale(0.98); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes date-step-next {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(0px - ((100% - 3.5rem) / 8 + 0.5rem))); }
+  }
+
+  @keyframes date-step-previous {
+    from { transform: translateX(calc(0px - ((100% - 3.5rem) / 8 + 0.5rem))); }
+    to { transform: translateX(0); }
+  }
+}

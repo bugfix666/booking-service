@@ -1,0 +1,103 @@
+/* Global element defaults and accessible reset. */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    @apply box-border;
+  }
+
+  :root {
+    @apply scheme-light font-sans text-ink antialiased;
+  }
+
+  html,
+  body,
+  #root {
+    @apply min-h-screen;
+  }
+
+  html {
+    @apply min-w-[320px] scroll-auto bg-canvas;
+  }
+
+  body {
+    @apply m-0 min-w-[320px] bg-canvas text-ink text-base leading-6;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    @apply font-[inherit];
+  }
+
+  button {
+    @apply appearance-none border-0 bg-transparent p-0 text-inherit cursor-pointer;
+  }
+
+  button:disabled {
+    @apply cursor-not-allowed;
+  }
+
+  input:disabled,
+  select:disabled,
+  textarea:disabled {
+    @apply cursor-not-allowed bg-slate-100 text-slate-600 opacity-100;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    @apply text-muted opacity-100;
+  }
+
+  a {
+    @apply text-inherit no-underline;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand;
+  }
+
+  input,
+  select,
+  textarea {
+    @apply min-w-0;
+  }
+
+  h1,
+  h2,
+  h3,
+  p {
+    @apply mt-0;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply text-ink font-semibold tracking-tight;
+  }
+
+  h1 {
+    @apply text-4xl leading-tight;
+  }
+
+  h2 {
+    @apply text-2xl leading-snug;
+  }
+
+  h3 {
+    @apply text-base leading-snug;
+  }
+
+  p {
+    @apply text-ink;
+  }
+
+  ::selection {
+    @apply bg-brand text-white;
+  }
+}

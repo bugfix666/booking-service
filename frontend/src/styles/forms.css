@@ -1,0 +1,81 @@
+/* Component styles are expressed only with Tailwind @apply utilities. */
+@layer components {
+  .form-stack {
+    @apply flex flex-col gap-4;
+  }
+
+  .form-grid-two {
+    @apply grid grid-cols-2 gap-3;
+  }
+
+  .field {
+    @apply flex min-w-0 flex-col gap-1.5;
+  }
+
+  .field label,
+  .time-picker-stepper label {
+    @apply text-base font-medium text-ink;
+  }
+
+  .field input,
+  .field select,
+  .field textarea,
+  .input-with-icon input,
+  .otp-digit-group input,
+  .time-picker-stepper input {
+    @apply min-h-11 w-full rounded-lg border border-line bg-white px-3 text-base text-ink outline-none placeholder:text-muted focus:border-brand focus:ring-2 focus:ring-brand/20;
+  }
+
+  .field input:focus-visible,
+  .field select:focus-visible,
+  .field textarea:focus-visible,
+  .input-with-icon input:focus-visible,
+  .otp-digit-group input:focus-visible,
+  .time-picker-stepper input:focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand ring-2 ring-brand/20;
+  }
+
+  .optional-label {
+    @apply ml-1 text-xs font-normal text-muted;
+  }
+  /* Shared form feedback */
+  .form-alert {
+    @apply flex items-start gap-2 rounded-md border px-3 py-2.5 text-sm;
+  }
+
+  .form-alert.is-error {
+    @apply border-red-200 bg-danger-soft text-danger;
+  }
+
+  .form-alert.is-success {
+    @apply border-green-200 bg-success-soft text-success;
+  }
+
+  .is-error {
+    @apply text-danger;
+  }
+
+  .is-success {
+    @apply text-success;
+  }
+
+  .phone-field {
+    @apply w-full;
+  }
+
+  .field-error {
+    @apply m-0 text-xs text-danger;
+  }
+
+  .input-with-icon {
+    @apply relative flex items-center;
+  }
+
+  .input-with-icon > svg {
+    @apply pointer-events-none absolute left-3 text-muted;
+  }
+
+  .input-with-icon input {
+    @apply pl-10;
+  }
+}

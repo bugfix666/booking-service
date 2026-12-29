@@ -1,0 +1,165 @@
+/* Component styles are expressed only with Tailwind @apply utilities. */
+@layer components {
+/* Global scroll lock is owned by the modal layer. */
+  body.time-picker-open {
+    @apply overflow-hidden;
+  }
+
+  /* Time picker dialog */
+  .time-picker-backdrop {
+    @apply fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 p-4;
+  }
+
+  .time-picker-dialog {
+    @apply relative w-full max-w-md rounded-xl border border-line bg-white p-6 shadow-xl;
+  }
+
+  .time-picker-dialog--simple {
+    @apply max-w-sm;
+  }
+
+  .time-picker-close,
+  .otp-dialog-close,
+  .booking-modal-close {
+    @apply grid size-9 place-items-center rounded-md border border-line bg-white text-muted hover:bg-slate-50 hover:text-ink;
+  }
+
+  .time-picker-close {
+    @apply absolute right-4 top-4;
+  }
+
+  .time-picker-header {
+    @apply mb-5 pr-10;
+  }
+
+  .time-picker-eyebrow {
+    @apply mb-1 text-xs font-semibold uppercase tracking-wider text-brand;
+  }
+
+  .time-picker-header h2 {
+    @apply mb-0 text-xl;
+  }
+
+  .time-picker-time-display {
+    @apply mb-5 rounded-lg bg-slate-50 p-4 text-center;
+  }
+
+  .time-picker-time-display output {
+    @apply text-3xl font-semibold tabular-nums tracking-tight text-ink;
+  }
+
+  .time-picker-steppers {
+    @apply grid grid-cols-2 gap-4;
+  }
+
+  .time-picker-stepper {
+    @apply min-w-0 space-y-2;
+  }
+
+  .time-picker-stepper-controls {
+    @apply flex items-center gap-2;
+  }
+
+  .time-picker-stepper-controls input {
+    @apply px-2 text-center text-lg font-semibold tabular-nums;
+  }
+
+  .time-picker-stepper small {
+    @apply block text-[11px] text-muted;
+  }
+
+  .time-picker-actions {
+    @apply mt-6 flex justify-end gap-2 border-t border-line pt-4;
+  }
+  /* OTP verification */
+  .otp-dialog {
+    @apply relative m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-xl border border-line bg-white p-7 text-ink shadow-xl backdrop:bg-slate-950/40;
+  }
+
+  .otp-dialog::backdrop {
+    @apply bg-slate-950/40;
+  }
+
+  .otp-dialog-close {
+    @apply absolute right-4 top-4;
+  }
+
+  .otp-dialog-mark {
+    @apply mb-4 grid size-11 place-items-center rounded-lg bg-brand-soft text-brand;
+  }
+
+  .otp-dialog h2 {
+    @apply mb-2 text-2xl;
+  }
+
+  .otp-dialog-description {
+    @apply mb-4 text-sm text-muted;
+  }
+
+  .otp-phone-line {
+    @apply mb-5 inline-flex items-center gap-2 rounded-md bg-slate-50 px-3 py-2 text-sm font-medium text-ink;
+  }
+
+  .otp-dialog-form {
+    @apply space-y-4;
+  }
+
+  .otp-digit-group {
+    @apply grid grid-cols-4 gap-3;
+  }
+
+  .otp-digit-group input {
+    @apply h-14 min-h-14 p-0 text-center text-2xl font-semibold tabular-nums;
+  }
+
+  .otp-profile-hint {
+    @apply mb-3 text-sm leading-5 text-muted;
+  }
+
+  .otp-dialog-error {
+    @apply min-h-0 border-transparent bg-transparent px-0 py-0 opacity-0;
+  }
+
+  .otp-dialog-error.is-visible {
+    @apply min-h-10 border-red-200 bg-danger-soft px-3 py-2 opacity-100;
+  }
+
+  .otp-confirm-button {
+    @apply mt-1;
+  }
+
+  .otp-demo-note {
+    @apply mt-4 mb-0 flex items-start gap-2 text-xs leading-5 text-muted;
+  }
+
+  .otp-change-phone {
+    @apply mt-4 text-xs font-medium text-brand hover:underline;
+  }
+}
+
+/* A soft scrim and restrained motion keep the page visible behind each dialog. */
+.time-picker-backdrop,
+.booking-aside.mobile-booking-open {
+  @apply animate-modal-scrim-in backdrop-blur-[6px];
+}
+
+.time-picker-dialog,
+.otp-dialog[open],
+.booking-aside.mobile-booking-open .booking-form-panel {
+  @apply animate-modal-panel-in;
+}
+
+.otp-dialog::backdrop {
+  @apply animate-modal-scrim-in backdrop-blur-[6px];
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .time-picker-backdrop,
+  .time-picker-dialog,
+  .otp-dialog[open],
+  .otp-dialog::backdrop,
+  .booking-aside.mobile-booking-open,
+  .booking-aside.mobile-booking-open .booking-form-panel {
+    @apply animate-none;
+  }
+}
