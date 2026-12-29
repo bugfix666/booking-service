@@ -143,8 +143,8 @@ jobs:
           app_key_prefix: 'true'
           health_path: /up
           env_vars: |
-            BOOKING_DOMAIN=booking.hidev.app
-            APP_URL=https://booking.hidev.app
+            BOOKING_DOMAIN=${{ secrets.APP_HOST }}
+            APP_URL=https://${{ secrets.APP_HOST }}
             AUTH_OTP_CODE=${{ secrets.AUTH_OTP_CODE }}
             BOOKING_WEBHOOK_URL=${{ secrets.BOOKING_WEBHOOK_URL || 'null' }}
             BOOKING_WEBHOOK_SIMULATE=${{ secrets.BOOKING_WEBHOOK_SIMULATE || (secrets.BOOKING_WEBHOOK_URL && 'false' || 'true') }}
